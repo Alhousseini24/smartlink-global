@@ -1,0 +1,604 @@
+/* ============================================================
+   SMARTLINK GLOBAL — animations.css
+   ------------------------------------------------------------
+   Toutes les keyframes et classes d'animation custom du site.
+   Ce fichier complète AOS et GSAP : il fournit les animations
+   CSS pures réutilisables et les micro-interactions avancées.
+
+   RÈGLE : on n'anime que transform et opacity (GPU friendly).
+   Les animations essentielles se désactivent automatiquement
+   sous prefers-reduced-motion (bloc 11).
+   ============================================================ */
+
+/* ============================================================
+   1. RÉVÉLATION AU SCROLL (classes activées par IntersectionObserver)
+   ------------------------------------------------------------
+   Ces classes sont un filet de sécurité si AOS n'est pas chargé.
+   AOS reste la bibliothèque principale pour les révélations au
+   scroll ; ces classes servent pour les éléments ajoutés
+   dynamiquement ou les sections custom.
+   ============================================================ */
+
+.slg-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .8s var(--slg-ease-out), transform .8s var(--slg-ease-out);
+}
+
+.slg-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.slg-reveal--left  { transform: translateX(-32px); }
+.slg-reveal--right { transform: translateX(32px);  }
+.slg-reveal--zoom  { transform: scale(.92); }
+.slg-reveal--flip  { transform: perspective(800px) rotateX(-12deg); }
+
+.slg-reveal--left.is-visible,
+.slg-reveal--right.is-visible,
+.slg-reveal--zoom.is-visible,
+.slg-reveal--flip.is-visible {
+  transform: none;
+}
+
+/* Délais échelonnés (à poser en style inline : --slg-delay: 0.1s) */
+.slg-reveal[style*="--slg-delay"] {
+  transition-delay: var(--slg-delay, 0s);
+}
+
+/* ============================================================
+   2. RÉVÉLATION MOT PAR MOT (titres hero)
+   ------------------------------------------------------------
+   Le titre est découpé en <span class="slg-word"><span>mot</span></span>
+   par GSAP ou par JS. L'animation est portée par GSAP ; ces
+   classes ne servent qu'à préparer l'état initial.
+   ============================================================ */
+
+.slg-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  line-height: 1.05;
+  padding-right: .15em;
+}
+
+.slg-word > span {
+  display: inline-block;
+  transform: translateY(105%);
+  will-change: transform;
+}
+
+.slg-words-ready .slg-word > span {
+  /* état neutre avant animation GSAP */
+  transform: translateY(105%);
+}
+
+/* Filet de sécurité si GSAP ne charge pas : les mots restent visibles */
+.slg-no-gsap .slg-word > span { transform: none !important; }
+
+/* ============================================================
+   3. EFFETS HOVER AVANCÉS
+   ============================================================ */
+
+/* --- TILT 3D léger (max 6°) via JS (variables --rx --ry) --- */
+.slg-tilt {
+  transition: transform .3s var(--slg-ease);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.slg-tilt.is-tilting {
+  transition: transform .1s linear;
+}
+
+/* --- SHINE : brillance qui traverse au survol --- */
+.slg-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.slg-shine::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 80%;
+  height: 100%;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(255,255,255,.30) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: left .8s var(--slg-ease-out);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.slg-shine:hover::before { left: 130%; }
+
+/* --- GLOW : halo coloré au survol --- */
+.slg-glow {
+  transition: box-shadow var(--slg-transition);
+}
+
+.slg-glow:hover {
+  box-shadow:
+    0 0 0 1px rgba(10,112,188,.06),
+    0 20px 40px rgba(10,112,188,.20),
+    0 0 80px rgba(123,179,46,.10);
+}
+
+/* --- LIFT : soulèvement simple --- */
+.slg-lift {
+  transition: transform var(--slg-transition), box-shadow var(--slg-transition);
+}
+
+.slg-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--slg-shadow-lg);
+}
+
+/* --- BORDER GLOW : bordure qui s'illumine en dégradé --- */
+.slg-border-glow {
+  position: relative;
+  isolation: isolate;
+}
+
+.slg-border-glow::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: var(--slg-gradient);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  opacity: 0;
+  transition: opacity var(--slg-transition);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.slg-border-glow:hover::after { opacity: 1; }
+
+/* ============================================================
+   4. BORDURE CONIQUE ANIMÉE (cartes premium)
+   ------------------------------------------------------------
+   La bordure « tourne » en continu autour de la carte. À réserver
+   aux cartes vedettes (1 ou 2 max par section) — trop coûteux
+   en ressources si généralisé.
+   ============================================================ */
+
+.slg-border-conic {
+  position: relative;
+  isolation: isolate;
+}
+
+.slg-border-conic::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: var(--slg-gradient-conic);
+  animation: slg-conic-rotate 6s linear infinite;
+  z-index: -2;
+}
+
+.slg-border-conic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--slg-white);
+  z-index: -1;
+}
+
+.slg-border-conic > * { position: relative; z-index: 1; }
+
+@keyframes slg-conic-rotate {
+  to { transform: rotate(360deg); }
+}
+
+/* Variante sombre : intérieur dark */
+.slg-border-conic--dark::after { background: var(--slg-dark-2); }
+
+/* ============================================================
+   5. COMPTEURS ET STATISTIQUES
+   ============================================================ */
+
+/* Effet de « flip » pour les chiffres animés par JS */
+.slg-counter {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  will-change: contents;
+}
+
+/* Apparition des compteurs */
+.slg-counter.is-counting {
+  animation: slg-counter-pop .4s var(--slg-ease-spring);
+}
+
+@keyframes slg-counter-pop {
+  0%   { transform: scale(.9); opacity: .6; }
+  100% { transform: scale(1);  opacity: 1; }
+}
+
+/* Barre de progression de statistique (optionnelle) */
+.slg-stat__bar {
+  width: 100%;
+  height: 6px;
+  background: var(--slg-border);
+  border-radius: var(--slg-radius-pill);
+  overflow: hidden;
+  margin-top: 1rem;
+}
+
+.slg-stat__bar-fill {
+  height: 100%;
+  width: 0;
+  background: var(--slg-gradient-h);
+  border-radius: inherit;
+  transition: width 1.6s var(--slg-ease-out);
+}
+
+/* ============================================================
+   6. ANIMATIONS « CONNEXION » (rappel du logo)
+   ------------------------------------------------------------
+   Petites lignes et points lumineux qui relient des éléments :
+   utilisé entre les étapes de la timeline, entre les cartes
+   de la grille bento, ou en décoration de section.
+   ============================================================ */
+
+/* --- Point lumineux pulsé --- */
+.slg-dot-pulse {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--slg-lime);
+  box-shadow: 0 0 0 0 rgba(123,179,46,.6);
+  animation: slg-dot-pulse 2s ease-out infinite;
+}
+
+@keyframes slg-dot-pulse {
+  0%   { box-shadow: 0 0 0 0    rgba(123,179,46,.6); }
+  70%  { box-shadow: 0 0 0 14px rgba(123,179,46,0); }
+  100% { box-shadow: 0 0 0 0    rgba(123,179,46,0); }
+}
+
+/* --- Ligne qui « se dessine » de gauche à droite --- */
+.slg-line-draw {
+  position: relative;
+  height: 2px;
+  background: var(--slg-border);
+  overflow: hidden;
+}
+
+.slg-line-draw::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--slg-gradient-h);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 1.2s var(--slg-ease-out);
+}
+
+.slg-line-draw.is-drawn::after { transform: scaleX(1); }
+
+/* --- Ligne verticale qui se dessine (timeline) --- */
+.slg-line-draw-v {
+  position: relative;
+  width: 2px;
+  height: 100%;
+  background: var(--slg-border);
+  overflow: hidden;
+}
+
+.slg-line-draw-v::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--slg-gradient-v);
+  transform-origin: top;
+  transform: scaleY(0);
+  transition: transform 1.4s var(--slg-ease-out);
+}
+
+.slg-line-draw-v.is-drawn::after { transform: scaleY(1); }
+
+/* --- Point qui voyage le long d'une ligne --- */
+.slg-traveler {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--slg-lime);
+  box-shadow: 0 0 12px var(--slg-lime);
+  transform: translateY(-50%);
+  animation: slg-traveler-x 3s var(--slg-ease-in-out) infinite;
+}
+
+@keyframes slg-traveler-x {
+  0%   { left: 0%;   opacity: 0; }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+/* ============================================================
+   7. FORMES DÉCORATIVES FLOTTANTES
+   ------------------------------------------------------------
+   Losanges et maillons en filigrane qui flottent lentement
+   dans les sections dark ou autour du hero.
+   ============================================================ */
+
+.slg-float {
+  animation: slg-float 8s ease-in-out infinite;
+}
+
+.slg-float--slow { animation-duration: 12s; }
+.slg-float--fast { animation-duration: 5s; }
+.slg-float--reverse { animation-direction: reverse; }
+
+@keyframes slg-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  33%      { transform: translate3d(6px, -10px, 0) rotate(2deg); }
+  66%      { transform: translate3d(-4px, 8px, 0) rotate(-1.5deg); }
+}
+
+/* Losange décoratif en fond (à placer dans un conteneur position:relative) */
+.slg-deco-diamond {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border: 2px solid var(--slg-blue);
+  border-radius: 20px;
+  transform: rotate(45deg);
+  opacity: .06;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.slg-deco-diamond--green {
+  border-color: var(--slg-green);
+}
+
+.slg-deco-diamond--lg  { width: 220px; height: 220px; }
+.slg-deco-diamond--sm  { width: 70px;  height: 70px; }
+
+/* ============================================================
+   8. TIMELINE — LIGNE QUI SE DESSINE AU SCROLL
+   ------------------------------------------------------------
+   La ligne horizontale (desktop) ou verticale (mobile) est
+   remplie progressivement au scroll via GSAP ScrollTrigger.
+   Ces classes sont l'état initial, GSAP anime la suite.
+   ============================================================ */
+
+.slg-timeline__progress {
+  position: absolute;
+  top: 4rem;
+  left: 8%;
+  right: 8%;
+  height: 2px;
+  background: var(--slg-gradient-h);
+  transform-origin: left;
+  transform: scaleX(0);
+  z-index: 0;
+}
+
+@media (max-width: 991.98px) {
+  .slg-timeline__progress {
+    top: 0;
+    bottom: 0;
+    left: 2rem;
+    right: auto;
+    width: 2px;
+    height: auto;
+    transform-origin: top;
+    transform: scaleY(0);
+    background: var(--slg-gradient-v);
+  }
+}
+
+/* ============================================================
+   9. CHARGEMENT ET SKELETON
+   ============================================================ */
+
+/* Skeleton loader (pour les images ou cartes en chargement) */
+.slg-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--slg-light);
+  border-radius: var(--slg-radius-sm);
+}
+
+.slg-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255,255,255,.6) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: slg-shimmer 1.6s infinite;
+}
+
+@keyframes slg-shimmer {
+  to { transform: translateX(100%); }
+}
+
+/* Spinner simple (fallback) */
+.slg-spin {
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--slg-border);
+  border-top-color: var(--slg-blue);
+  border-radius: 50%;
+  animation: slg-spin 1s linear infinite;
+}
+
+@keyframes slg-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   10. ANIMATIONS UTILITAIRES
+   ============================================================ */
+
+/* Pulse doux (badge « Nouveau », notifications) */
+.slg-pulse {
+  animation: slg-pulse 2s ease-in-out infinite;
+}
+
+@keyframes slg-pulse {
+  0%, 100% { transform: scale(1);    opacity: 1; }
+  50%      { transform: scale(1.06); opacity: .85; }
+}
+
+/* Bounce léger (flèche scroll down, CTA) */
+.slg-bounce {
+  animation: slg-bounce 2s ease-in-out infinite;
+}
+
+@keyframes slg-bounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+/* Shake (erreur formulaire) */
+.slg-shake {
+  animation: slg-shake .4s var(--slg-ease);
+}
+
+@keyframes slg-shake {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-8px); }
+  40%      { transform: translateX(6px); }
+  60%      { transform: translateX(-4px); }
+  80%      { transform: translateX(2px); }
+}
+
+/* Rotation continue (loader, sync icon) */
+.slg-rotate {
+  animation: slg-rotate 2s linear infinite;
+}
+
+@keyframes slg-rotate {
+  to { transform: rotate(360deg); }
+}
+
+/* Fade in simple */
+.slg-fade-in {
+  animation: slg-fade-in-kf .6s var(--slg-ease-out);
+}
+
+@keyframes slg-fade-in-kf {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Zoom in subtil (apparition d'image) */
+.slg-zoom-in {
+  animation: slg-zoom-in-kf .8s var(--slg-ease-out);
+}
+
+@keyframes slg-zoom-in-kf {
+  from { opacity: 0; transform: scale(.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Flip in (carte qui se retourne) */
+.slg-flip-in {
+  animation: slg-flip-in-kf .7s var(--slg-ease-out);
+  backface-visibility: hidden;
+}
+
+@keyframes slg-flip-in-kf {
+  from { opacity: 0; transform: perspective(800px) rotateY(-90deg); }
+  to   { opacity: 1; transform: perspective(800px) rotateY(0); }
+}
+
+/* Slide in depuis la gauche */
+.slg-slide-in-left {
+  animation: slg-slide-left .7s var(--slg-ease-out);
+}
+
+@keyframes slg-slide-left {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Slide in depuis la droite */
+.slg-slide-in-right {
+  animation: slg-slide-right .7s var(--slg-ease-out);
+}
+
+@keyframes slg-slide-right {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ============================================================
+   11. PREFERS-REDUCED-MOTION
+   ------------------------------------------------------------
+   Respect strict de la préférence utilisateur :
+   - désactive les animations en boucle (float, pulse, bounce, rotate)
+   - désactive la bordure conique animée (garde une bordure fixe)
+   - désactive les transitions longues
+   - laisse les révélations simples (opacity) pour l'accessibilité
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  /* Animations en boucle : neutralisées */
+  .slg-float,
+  .slg-pulse,
+  .slg-bounce,
+  .slg-rotate,
+  .slg-dot-pulse,
+  .slg-traveler,
+  .slg-border-conic::before {
+    animation: none !important;
+  }
+
+  /* Bordure conique : remplacée par une bordure dégradée fixe */
+  .slg-border-conic::before {
+    background: var(--slg-gradient);
+  }
+
+  /* Révélations : on garde le fondu (important pour UX) mais on
+     supprime le transform pour éviter tout mouvement */
+  .slg-reveal,
+  .slg-reveal--left,
+  .slg-reveal--right,
+  .slg-reveal--zoom,
+  .slg-reveal--flip {
+    transform: none !important;
+  }
+
+  /* Compteurs : on affiche directement la valeur finale */
+  .slg-counter.is-counting {
+    animation: none;
+  }
+
+  /* Tilt 3D : désactivé */
+  .slg-tilt { transform: none !important; }
+
+  /* Shine : désactivé */
+  .slg-shine::before { display: none; }
+
+  /* Transitions longues : raccourcies */
+  .slg-reveal { transition-duration: .15s; }
+}

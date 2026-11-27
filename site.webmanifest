@@ -1,0 +1,85 @@
+{
+  "name": "SmartLink Global — Sécurité et solutions tech au Mali",
+  "short_name": "SmartLink Global",
+  "description": "Expert en sécurité au Mali : vidéosurveillance, contrôle d'accès, clôtures électriques, GPS, réseaux et Smart Home. Installation à Bamako et dans tout le Mali.",
+  "lang": "fr-ML",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0A70BC",
+  "categories": ["business", "security", "technology"],
+  "icons": [
+    {
+      "src": "/assets/images/logo/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/images/logo/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/images/logo/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/images/logo/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/assets/images/logo/apple-touch-icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/images/logo/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/assets/images/og/og-home.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Page d'accueil de SmartLink Global"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Demander un devis",
+      "short_name": "Devis",
+      "description": "Obtenir un devis gratuit pour vos solutions de sécurité",
+      "url": "/devis.html",
+      "icons": [{ "src": "/assets/images/logo/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Nos solutions",
+      "short_name": "Solutions",
+      "description": "Découvrir toutes nos solutions de sécurité",
+      "url": "/solutions.html",
+      "icons": [{ "src": "/assets/images/logo/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Contact",
+      "short_name": "Contact",
+      "description": "Contacter SmartLink Global",
+      "url": "/contact.html",
+      "icons": [{ "src": "/assets/images/logo/icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "prefer_related_applications": false
+}

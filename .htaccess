@@ -1,0 +1,255 @@
+# ============================================================
+# SMARTLINK GLOBAL — .htaccess
+# ------------------------------------------------------------
+# Configuration Apache pour le site smartlinkglobal.net
+#
+# Sections :
+#   1. HTTPS et redirections
+#   2. Page 404 personnalisée
+#   3. Compression Gzip
+#   4. Cache navigateur
+#   5. En-têtes de sécurité (CSP, HSTS, etc.)
+#   6. Protection des fichiers sensibles
+#   7. Types MIME
+#   8. Optimisations de performance
+#
+# ⚠️ Ce fichier ne fonctionne que sur serveur Apache.
+# Si l'hébergement utilise Nginx, reportez les règles dans
+# la configuration Nginx équivalente (voir README).
+# ============================================================
+
+# ============================================================
+# 1. HTTPS ET REDIRECTIONS
+# ============================================================
+
+# Forcer HTTPS et retirer le www (ou l'inverse, selon préférence)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Forcer HTTPS
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Forcer la version avec www (recommandé pour le SEO)
+  RewriteCond %{HTTP_HOST} !^www\. [NC]
+  RewriteRule ^ https://www.%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# ============================================================
+# 2. PAGE 404 PERSONNALISÉE
+# ============================================================
+
+ErrorDocument 404 /404.html
+
+# ============================================================
+# 3. COMPRESSION GZIP
+# ============================================================
+
+<IfModule mod_deflate.c>
+  # Compresser les fichiers texte, CSS, JS, XML, JSON, SVG
+  AddOutputFilterByType DEFLATE text/html
+  AddOutputFilterByType DEFLATE text/plain
+  AddOutputFilterByType DEFLATE text/xml
+  AddOutputFilterByType DEFLATE text/css
+  AddOutputFilterByType DEFLATE text/javascript
+  AddOutputFilterByType DEFLATE application/javascript
+  AddOutputFilterByType DEFLATE application/x-javascript
+  AddOutputFilterByType DEFLATE application/json
+  AddOutputFilterByType DEFLATE application/xml
+  AddOutputFilterByType DEFLATE application/rss+xml
+  AddOutputFilterByType DEFLATE application/xhtml+xml
+  AddOutputFilterByType DEFLATE image/svg+xml
+  AddOutputFilterByType DEFLATE font/ttf
+  AddOutputFilterByType DEFLATE font/otf
+  AddOutputFilterByType DEFLATE application/font-woff
+  AddOutputFilterByType DEFLATE application/font-woff2
+
+  # Supprimer les bugs IE
+  BrowserMatch ^Mozilla/4 gzip-only-text/html
+  BrowserMatch ^Mozilla/4\.0[678] no-gzip
+  BrowserMatch \bMSIE !no-gzip !gzip-only-text/html
+</IfModule>
+
+# ============================================================
+# 4. CACHE NAVIGATEUR
+# ============================================================
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+
+  # Images
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/gif "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+
+  # CSS et JS
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+
+  # Polices
+  ExpiresByType font/woff "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType font/ttf "access plus 1 year"
+  ExpiresByType font/otf "access plus 1 year"
+  ExpiresByType application/font-woff "access plus 1 year"
+
+  # HTML (cache court, contenu changeant)
+  ExpiresByType text/html "access plus 1 hour"
+
+  # JSON, XML
+  ExpiresByType application/json "access plus 1 day"
+  ExpiresByType application/xml "access plus 1 day"
+  ExpiresByType text/xml "access plus 1 day"
+</IfModule>
+
+# En-têtes Cache-Control
+<IfModule mod_headers.c>
+  # Fichiers statiques : cache long
+  <FilesMatch "\.(ico|jpg|jpeg|png|gif|webp|svg|css|js|woff|woff2|ttf|otf)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # HTML : cache court, revalidation
+  <FilesMatch "\.(html)$">
+    Header set Cache-Control "public, max-age=3600, must-revalidate"
+  </FilesMatch>
+
+  # Supprimer ETag (source de bugs de cache en cluster)
+  Header unset ETag
+  FileETag None
+</IfModule>
+
+# ============================================================
+# 5. EN-TÊTES DE SÉCURITÉ
+# ============================================================
+
+<IfModule mod_headers.c>
+  # HSTS : force HTTPS pendant 1 an (à activer UNIQUEMENT si HTTPS est
+  # configuré et testé. Peut bloquer le site sinon.)
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+
+  # Content Security Policy : autorise uniquement les sources de confiance
+  # ⚠️ À ajuster si vous ajoutez des services externes (analytics, etc.)
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://images.unsplash.com https://www.google.com https://maps.googleapis.com https://www.google-analytics.com; connect-src 'self' https://www.google-analytics.com; frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self';"
+
+  # X-Content-Type-Options : empêche le MIME sniffing
+  Header always set X-Content-Type-Options "nosniff"
+
+  # X-Frame-Options : empêche l'affichage dans une iframe (clickjacking)
+  Header always set X-Frame-Options "SAMEORIGIN"
+
+  # Referrer-Policy : envoie le referrer uniquement vers même origine
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # Permissions-Policy : désactive les APIs sensibles non utilisées
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()"
+
+  # X-XSS-Protection : activé sur les navigateurs anciens
+  Header always set X-XSS-Protection "1; mode=block"
+
+  # Cross-Origin-Opener-Policy : isole la fenêtre
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+
+  # Supprimer la signature serveur (info disclosure)
+  Header unset Server
+  Header unset X-Powered-By
+</IfModule>
+
+# ============================================================
+# 6. PROTECTION DES FICHIERS SENSIBLES
+# ============================================================
+
+# Bloquer l'accès à .htaccess, .htpasswd, .env
+<FilesMatch "^\.ht">
+  Require all denied
+</FilesMatch>
+
+<FilesMatch "^\.env$">
+  Require all denied
+</FilesMatch>
+
+# Bloquer les fichiers de configuration
+<FilesMatch "\.(json|lock|md|log|sh|bak|sql|ini|conf)$">
+  # Exception pour site.webmanifest
+  <If "%{REQUEST_URI} =~ m#/site\.webmanifest$#">
+    Require all granted
+  </If>
+  <Else>
+    Require all denied
+  </Else>
+</FilesMatch>
+
+# Interdire l'affichage des répertoires
+Options -Indexes
+
+# Bloquer les injections XSS basiques
+<IfModule mod_rewrite.c>
+  RewriteCond %{QUERY_STRING} (<|%3C).*script.*(>|%3E) [NC,OR]
+  RewriteCond %{QUERY_STRING} GLOBALS(=|\[|\%[0-9A-Z]{0,2}) [OR]
+  RewriteCond %{QUERY_STRING} _REQUEST(=|\[|\%[0-9A-Z]{0,2}) [OR]
+  RewriteCond %{QUERY_STRING} proc/self/environ [OR]
+  RewriteCond %{QUERY_STRING} mosConfig_[a-zA-Z_]{1,21}(=|\%3D) [OR]
+  RewriteCond %{QUERY_STRING} base64_encode.*\(.*\) [OR]
+  RewriteCond %{QUERY_STRING} (<|%3C).*iframe.*(>|%3E) [NC]
+  RewriteRule ^(.*)$ - [F,L]
+</IfModule>
+
+# Bloquer l'accès aux dossiers sensibles
+RedirectMatch 403 ^/assets/php/config/.*$
+RedirectMatch 403 ^/\.git/.*$
+RedirectMatch 403 ^/node_modules/.*$
+RedirectMatch 403 ^/vendor/.*$
+
+# ============================================================
+# 7. TYPES MIME
+# ============================================================
+
+<IfModule mod_mime.c>
+  # WebP
+  AddType image/webp .webp
+
+  # Polices modernes
+  AddType font/woff2 .woff2
+  AddType font/woff .woff
+  AddType application/font-woff .woff
+
+  # Manifest
+  AddType application/manifest+json .webmanifest
+
+  # JSON-LD
+  AddType application/ld+json .jsonld
+
+  # SVG
+  AddType image/svg+xml .svg
+  AddCharset UTF-8 .svg
+
+  # HTML
+  AddCharset UTF-8 .html .htm .css .js .xml .json
+</IfModule>
+
+# ============================================================
+# 8. OPTIMISATIONS DE PERFORMANCE
+# ============================================================
+
+# Désactiver la signature serveur
+ServerSignature Off
+
+# UTF-8 par défaut
+AddDefaultCharset UTF-8
+
+# Timeout de connexion
+<IfModule mod_reqtimeout.c>
+  RequestReadTimeout header=20-40,MinRate=500 body=20,MinRate=500
+</IfModule>
+
+# Limiter la taille des uploads (sécurité)
+LimitRequestBody 10485760
+
+# ============================================================
+# FIN DU FICHIER
+# ============================================================

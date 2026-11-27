@@ -1,0 +1,234 @@
+/* ============================================================
+   SMARTLINK GLOBAL — variables.css  (version premium)
+   ------------------------------------------------------------
+   Design tokens globaux du site.
+   TOUTES les couleurs proviennent du logo officiel.
+   Aucune couleur hors palette (pas de jaune, pas de doré).
+   ------------------------------------------------------------
+   Sommaire :
+     1. Couleurs logo
+     2. Dégradés signature
+     3. Neutres & surfaces (3 niveaux)
+     4. Typographie fluide
+     5. Rayons
+     6. Ombres
+     7. Transitions & easings
+     8. Espacements & grille
+     9. Z-index
+    10. Détails artisan (focus, touch, patterns)
+    11. Reduced motion
+   ============================================================ */
+
+:root {
+
+  /* ============================================================
+     1. COULEURS DU LOGO  (source de vérité)
+     ============================================================ */
+
+  --slg-blue:           #0A70BC;
+  --slg-blue-dark:      #06528C;
+  --slg-blue-light:     #E8F2FB;
+
+  --slg-teal:           #1A8F9A;
+
+  --slg-green:          #3F9A36;
+  --slg-green-dark:     #2E7A27;
+  --slg-lime:           #7BB32E;
+  --slg-green-light:    #EEF7EA;
+
+  /* ============================================================
+     2. DÉGRADÉS SIGNATURE
+     ------------------------------------------------------------
+     Le dégradé bleu → sarcelle → vert est la signature du site.
+     Réutilisé : boutons, soulignements, loader, indicateurs,
+     barre de scroll, compteurs, timelines, badges, bordures
+     animées, séparateurs de sections.
+     ============================================================ */
+
+  --slg-gradient:        linear-gradient(135deg, #0A70BC 0%, #1A8F9A 50%, #7BB32E 100%);
+  --slg-gradient-soft:   linear-gradient(135deg, rgba(10,112,188,.12), rgba(123,179,46,.12));
+  --slg-gradient-dark:   linear-gradient(135deg, #071A2E 0%, #0A2A3F 100%);
+  --slg-overlay-hero:    linear-gradient(90deg, rgba(7,26,46,.92) 0%, rgba(7,26,46,.65) 50%, rgba(7,26,46,.25) 100%);
+
+  --slg-gradient-h:      linear-gradient(90deg,  #0A70BC 0%, #1A8F9A 50%, #7BB32E 100%);
+  --slg-gradient-v:      linear-gradient(180deg, #0A70BC 0%, #1A8F9A 50%, #7BB32E 100%);
+  --slg-gradient-radial: radial-gradient(circle at 30% 30%, rgba(10,112,188,.25), transparent 60%),
+                         radial-gradient(circle at 70% 70%, rgba(123,179,46,.20), transparent 60%);
+
+  /* Dégradé conic — utilisé pour les bordures animées qui « tournent » */
+  --slg-gradient-conic:  conic-gradient(from 0deg, #0A70BC, #1A8F9A, #7BB32E, #1A8F9A, #0A70BC);
+
+  /* ============================================================
+     3. NEUTRES & SURFACES (système à 3 niveaux)
+     ------------------------------------------------------------
+     Niveau 0 : fond de section
+     Niveau 1 : carte standard (opaque + bordure fine + ombre)
+     Niveau 2 : carte glass (translucide + blur) sur fond sombre
+     ============================================================ */
+
+  --slg-dark:            #071A2E;
+  --slg-dark-2:          #0D2438;
+  --slg-dark-3:          #0A2136;   /* variante intermédiaire pour dégradé */
+
+  --slg-light:           #F6F8FA;
+  --slg-white:           #FFFFFF;
+
+  --slg-text:            #1F2A37;
+  --slg-muted:           #5F6B7A;   /* AA sur blanc */
+  --slg-border:          #E3E8EE;
+
+  --slg-text-on-dark:    #F1F5F9;
+  --slg-muted-on-dark:   #B0BCC9;   /* AA sur --slg-dark */
+  --slg-border-on-dark:  rgba(255,255,255,.08);
+
+  /* Surfaces glass (niveau 2 — sur fonds sombres) */
+  --slg-glass-bg:        rgba(255,255,255,.04);
+  --slg-glass-border:    rgba(255,255,255,.10);
+  --slg-glass-blur:      blur(20px) saturate(140%);
+
+  /* Surfaces glass claires (occasionnel, ex. nav flottante) */
+  --slg-glass-light-bg:     rgba(255,255,255,.85);
+  --slg-glass-light-border: rgba(10,112,188,.08);
+
+  /* ============================================================
+     4. TYPOGRAPHIE
+     ============================================================ */
+
+  --slg-font-head: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --slg-font-body: 'Inter',      system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --slg-fw-regular:  400;
+  --slg-fw-medium:   500;
+  --slg-fw-semibold: 600;
+  --slg-fw-bold:     700;
+  --slg-fw-black:    800;
+
+  /* Échelle fluide — du mobile 320px au desktop 1920px+ */
+  --slg-fs-small:      clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --slg-fs-body:       clamp(1rem, 0.95rem + 0.25vw, 1.0625rem);
+  --slg-fs-lead:       clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
+  --slg-fs-h6:         clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --slg-fs-h5:         clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
+  --slg-fs-h4:         clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --slg-fs-h3:         clamp(1.5rem, 1.25rem + 1.1vw, 2rem);
+  --slg-fs-h2:         clamp(1.75rem, 1.4rem + 1.7vw, 2.75rem);
+  --slg-fs-h1:         clamp(2rem, 1.5rem + 2.4vw, 3.5rem);
+  --slg-fs-display:    clamp(2.25rem, 1.4rem + 3.4vw, 4rem);      /* H1 hero page interne */
+  --slg-fs-hero:       clamp(2.5rem, 1.4rem + 5.2vw, 5rem);       /* H1 hero accueil — XL */
+
+  --slg-lh-tight:   1.1;
+  --slg-lh-snug:    1.25;
+  --slg-lh-normal:  1.55;
+  --slg-lh-relaxed: 1.7;
+
+  --slg-ls-tight:  -0.025em;   /* gros titres */
+  --slg-ls-normal:  0;
+  --slg-ls-wide:    0.05em;
+  --slg-ls-wider:   0.14em;    /* eyebrow / badges */
+
+  /* ============================================================
+     5. RAYONS
+     ============================================================ */
+
+  --slg-radius-xs:   6px;
+  --slg-radius-sm:   12px;
+  --slg-radius-md:   20px;
+  --slg-radius-lg:   28px;
+  --slg-radius-xl:   36px;
+  --slg-radius-pill: 999px;
+
+  /* ============================================================
+     6. OMBRES
+     ============================================================ */
+
+  --slg-shadow-xs:  0 1px 2px  rgba(10,112,188,.06);
+  --slg-shadow-sm:  0 4px 12px rgba(10,112,188,.08);
+  --slg-shadow-md:  0 10px 24px rgba(10,112,188,.10);
+  --slg-shadow-lg:  0 20px 40px rgba(10,112,188,.14);
+  --slg-shadow-xl:  0 30px 60px rgba(7,26,46,.18);
+  --slg-shadow-2xl: 0 40px 80px rgba(7,26,46,.25);
+
+  --slg-shadow-glow-blue:  0 0 0 4px rgba(10,112,188,.15);
+  --slg-shadow-glow-green: 0 0 0 4px rgba(63,154,54,.15);
+
+  /* ============================================================
+     7. TRANSITIONS & EASINGS
+     ============================================================ */
+
+  --slg-ease:            cubic-bezier(.4, 0, .2, 1);
+  --slg-ease-out:        cubic-bezier(.16, 1, .3, 1);
+  --slg-ease-in-out:     cubic-bezier(.65, 0, .35, 1);
+  --slg-ease-spring:     cubic-bezier(.34, 1.56, .64, 1);   /* overshoot léger */
+
+  --slg-transition-fast: .2s  var(--slg-ease);
+  --slg-transition:      .35s var(--slg-ease);
+  --slg-transition-slow: .6s  var(--slg-ease-out);
+  --slg-transition-spring: .5s var(--slg-ease-spring);
+
+  /* ============================================================
+     8. ESPACEMENTS & GRILLE
+     ============================================================ */
+
+  --slg-container-max:  1280px;
+  --slg-container-wide: 1440px;
+  --slg-gutter:         clamp(1rem, 2.5vw, 2rem);
+
+  --slg-section-py:     clamp(4rem, 8vw, 8rem);   /* padding vertical premium */
+  --slg-section-py-sm:  clamp(2.5rem, 5vw, 4.5rem);
+
+  --slg-gap-xs: 0.5rem;
+  --slg-gap-sm: 1rem;
+  --slg-gap:    1.5rem;
+  --slg-gap-lg: 2rem;
+  --slg-gap-xl: 3rem;
+
+  /* Hauteurs structurelles */
+  --slg-header-h:      84px;
+  --slg-header-h-sm:   68px;
+  --slg-mobile-bar-h:  64px;
+  --slg-hero-h:        100svh;
+
+  /* ============================================================
+     9. Z-INDEX (échelle unique)
+     ============================================================ */
+
+  --slg-z-base:        1;
+  --slg-z-decor:       5;
+  --slg-z-content:     10;
+  --slg-z-float:       900;
+  --slg-z-mobile-bar:  950;
+  --slg-z-header:      1000;
+  --slg-z-progress:    1050;
+  --slg-z-loader:      9999;
+
+  /* ============================================================
+     10. DÉTAILS ARTISAN
+     ============================================================ */
+
+  --slg-focus-width:   2px;
+  --slg-focus-offset:  3px;
+  --slg-touch-min:     44px;
+
+  --slg-pattern-opacity: 0.05;
+
+  /* Motif « maillons » (data-URI SVG léger, réutilisable en background) */
+  --slg-pattern-chain:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='%230A70BC' stroke-width='2' opacity='0.5'><rect x='30' y='30' width='40' height='40' rx='10' transform='rotate(45 50 50)'/><rect x='50' y='50' width='40' height='40' rx='10' transform='rotate(45 70 70)'/></g></svg>");
+}
+
+/* ============================================================
+   11. PREFERS-REDUCED-MOTION
+   ------------------------------------------------------------
+   Neutralise toutes les transitions globalement pour les
+   utilisateurs ayant activé « Réduire les animations ».
+   Les animations.css et animations.js respectent aussi cette
+   préférence (Ken Burns, parallaxe, GSAP non essentiels).
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --slg-transition-fast:   0s;
+    --slg-transition:        0s;
+    --slg-transition-slow:   0s;
+    --slg-transition-spring: 0s;
+  }
+}

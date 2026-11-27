@@ -1,0 +1,36 @@
+# ═══════════════════════════════════════════════════════════════
+# SMARTLINK GLOBAL — robots.txt
+# ═══════════════════════════════════════════════════════════════
+# Autorise l'exploration de tout le site public.
+# Bloque les dossiers sensibles (PHP, fichiers système).
+# Indique l'URL du sitemap.
+# ═══════════════════════════════════════════════════════════════
+
+User-agent: *
+Allow: /
+
+# Bloquer les dossiers sensibles
+Disallow: /assets/php/
+Disallow: /assets/css/.git/
+Disallow: /assets/js/.git/
+Disallow: /.git/
+Disallow: /node_modules/
+Disallow: /vendor/
+
+# Bloquer les fichiers de configuration
+Disallow: /.env
+Disallow: /.htaccess
+Disallow: /composer.json
+Disallow: /package.json
+Disallow: /README.md
+
+# Autoriser explicitement le CSS, JS et images (nécessaires au rendu)
+Allow: /assets/css/
+Allow: /assets/js/
+Allow: /assets/images/
+
+# Sitemap
+Sitemap: https://www.smartlinkglobal.net/sitemap.xml
+
+# Crawl-delay (facultatif, certains bots respectent)
+Crawl-delay: 1

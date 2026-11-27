@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0A70BC">
+
+  <title>Nos réalisations en sécurité au Mali — Portfolio SmartLink Global</title>
+  <meta name="description" content="Découvrez nos réalisations en sécurité au Mali : vidéosurveillance, contrôle d'accès, réseaux, GPS, clôtures électriques et incendie. Portfolio SmartLink Global à Bamako.">
+  <link rel="canonical" href="https://www.smartlinkglobal.net/realisations.html">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+
+  <meta name="geo.region" content="ML-BKO">
+  <meta name="geo.placename" content="Bamako, Sébénikoro">
+  <meta name="geo.position" content="12.6392;-8.0029">
+  <meta name="ICBM" content="12.6392, -8.0029">
+
+  <link rel="alternate" hreflang="fr-ML" href="https://www.smartlinkglobal.net/realisations.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.smartlinkglobal.net/realisations.html">
+
+  <meta property="og:title" content="Nos réalisations — SmartLink Global">
+  <meta property="og:description" content="Portfolio de SmartLink Global : vidéosurveillance, contrôle d'accès, réseaux, GPS, clôtures, incendie. Projets concrets au Mali.">
+  <meta property="og:image" content="https://www.smartlinkglobal.net/assets/images/og/og-realisations.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://www.smartlinkglobal.net/realisations.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SmartLink Global">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nos réalisations — SmartLink Global">
+  <meta name="twitter:description" content="Portfolio de SmartLink Global : projets concrets au Mali.">
+  <meta name="twitter:image" content="https://www.smartlinkglobal.net/assets/images/og/og-realisations.jpg">
+
+  <link rel="icon" href="assets/images/logo/favicon.ico" sizes="any">
+  <link rel="icon" href="assets/images/logo/logo.png" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/images/logo/apple-touch-icon-180.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <!-- GLightbox CSS (chargé uniquement sur cette page) -->
+  <link href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css" rel="stylesheet" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+
+  <style>
+    /* Styles spécifiques à la page réalisations */
+    .slg-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      justify-content: center;
+      margin-bottom: 3rem;
+    }
+    .slg-filter-btn {
+      padding: .7rem 1.25rem;
+      border-radius: var(--slg-radius-pill);
+      background: var(--slg-white);
+      border: 1.5px solid var(--slg-border);
+      color: var(--slg-dark);
+      font-family: var(--slg-font-head);
+      font-weight: 600;
+      font-size: .9rem;
+      cursor: pointer;
+      transition: all var(--slg-transition);
+    }
+    .slg-filter-btn:hover {
+      border-color: var(--slg-blue);
+      color: var(--slg-blue);
+    }
+    .slg-filter-btn.is-active {
+      background: var(--slg-gradient-h);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 8px 20px rgba(10,112,188,.22);
+    }
+    .slg-portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: var(--slg-gap);
+    }
+    .slg-portfolio-item {
+      position: relative;
+      border-radius: var(--slg-radius-md);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      cursor: pointer;
+      transition: transform var(--slg-transition), box-shadow var(--slg-transition);
+      background: var(--slg-light);
+    }
+    .slg-portfolio-item:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--slg-shadow-lg);
+    }
+    .slg-portfolio-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--slg-transition-slow);
+    }
+    .slg-portfolio-item:hover img {
+      transform: scale(1.08);
+    }
+    .slg-portfolio-item__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(7,26,46,.95) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+      color: #fff;
+    }
+    .slg-portfolio-item__cat {
+      font-size: .75rem;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--slg-lime);
+      font-weight: 600;
+      margin-bottom: .35rem;
+    }
+    .slg-portfolio-item__title {
+      font-family: var(--slg-font-head);
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin: 0 0 .35rem;
+      color: #fff;
+    }
+    .slg-portfolio-item__loc {
+      font-size: .85rem;
+      color: rgba(255,255,255,.8);
+      margin: 0;
+    }
+    .slg-portfolio-item__zoom {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.15);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      opacity: 0;
+      transition: opacity var(--slg-transition);
+    }
+    .slg-portfolio-item:hover .slg-portfolio-item__zoom {
+      opacity: 1;
+    }
+    .slg-portfolio-item.is-hidden {
+      display: none;
+    }
+    .slg-portfolio-item.is-filtering {
+      animation: slg-fade-in .4s var(--slg-ease-out);
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://www.smartlinkglobal.net/realisations.html#webpage",
+        "url": "https://www.smartlinkglobal.net/realisations.html",
+        "name": "Nos réalisations en sécurité au Mali",
+        "isPartOf": { "@id": "https://www.smartlinkglobal.net/#website" },
+        "about": { "@id": "https://www.smartlinkglobal.net/#organization" },
+        "primaryImageOfPage": "https://www.smartlinkglobal.net/assets/images/og/og-realisations.jpg",
+        "inLanguage": "fr-ML"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://www.smartlinkglobal.net/" },
+          { "@type": "ListItem", "position": 2, "name": "Réalisations", "item": "https://www.smartlinkglobal.net/realisations.html" }
+        ]
+      },
+      {
+        "@type": ["Organization", "LocalBusiness", "ProfessionalService"],
+        "@id": "https://www.smartlinkglobal.net/#organization",
+        "name": "SmartLink Global",
+        "alternateName": ["Smart Link Global", "SMARTLINK GLOBAL Mali", "SmartLink Bamako"],
+        "url": "https://www.smartlinkglobal.net/",
+        "logo": { "@type": "ImageObject", "url": "https://www.smartlinkglobal.net/assets/images/logo/logo.png", "width": 512, "height": 512 },
+        "slogan": "Votre partenaire en solutions de sécurité",
+        "email": "hermann.mounkoro@smartlinkglobal.net",
+        "telephone": ["+22378808787", "+22378193633"],
+        "address": { "@type": "PostalAddress", "streetAddress": "Sébénikoro, près de l'école fondamentale", "addressLocality": "Bamako", "addressRegion": "Bamako", "addressCountry": "ML" },
+        "geo": { "@type": "GeoCoordinates", "latitude": 12.6392, "longitude": -8.0029 },
+        "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "08:00", "closes": "18:00" }],
+        "areaServed": [{ "@type": "Country", "name": "Mali" }, { "@type": "Place", "name": "Bamako" }],
+        "sameAs": [
+          "https://www.facebook.com/profile.php?id=61579881413424",
+          "https://www.linkedin.com/company/smartlinkglobal/",
+          "https://www.tiktok.com/@smartlinkglobal_sarl"
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body class="slg-body">
+
+  <a href="#slg-main" class="slg-skip-link">Aller au contenu principal</a>
+
+  <div id="slg-loader" class="slg-loader" aria-hidden="true">
+    <div class="slg-loader__inner">
+      <img src="assets/images/logo/logo.png" alt="" width="80" height="80" class="slg-loader__logo">
+      <span class="slg-loader__name">SmartLink Global</span>
+    </div>
+  </div>
+
+  <div id="slg-progress-bar" class="slg-progress-bar" role="progressbar"
+       aria-label="Progression de lecture" aria-valuemin="0" aria-valuemax="100"></div>
+
+  <header id="slg-header" class="slg-header" role="banner">
+    <nav class="slg-navbar" aria-label="Navigation principale">
+      <a class="slg-navbar__brand" href="index.html" aria-label="SmartLink Global — Accueil">
+        <img src="assets/images/logo/logo.png" alt="Logo SmartLink Global" width="44" height="44" class="slg-navbar__logo">
+        <span class="slg-navbar__name">Smart<span>Link</span> Global</span>
+      </a>
+      <ul class="slg-navbar__menu" role="list">
+        <li><a href="index.html" class="slg-navbar__link">Accueil</a></li>
+        <li><a href="a-propos.html" class="slg-navbar__link">À propos</a></li>
+        <li><a href="solutions.html" class="slg-navbar__link">Solutions</a></li>
+        <li><a href="services.html" class="slg-navbar__link">Services</a></li>
+        <li><a href="realisations.html" class="slg-navbar__link is-active" aria-current="page">Réalisations</a></li>
+        <li><a href="blog.html" class="slg-navbar__link">Blog</a></li>
+        <li><a href="contact.html" class="slg-navbar__link">Contact</a></li>
+      </ul>
+      <div class="slg-navbar__actions">
+        <a href="tel:+22378808787" class="slg-navbar__phone" aria-label="Appeler">
+          <i class="fa-solid fa-phone" aria-hidden="true"></i>
+          <span>+223 78 80 87 87</span>
+        </a>
+        <a href="devis.html" class="slg-btn slg-btn--primary slg-btn--sm">Devis gratuit</a>
+        <button id="slg-burger" class="slg-navbar__burger" type="button" aria-label="Ouvrir le menu"
+                aria-expanded="false" aria-controls="slg-offcanvas"
+                data-bs-toggle="offcanvas" data-bs-target="#slg-offcanvas">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="offcanvas offcanvas-end slg-offcanvas" tabindex="-1" id="slg-offcanvas" aria-labelledby="slg-offcanvas-title">
+    <div class="offcanvas-header">
+      <h2 id="slg-offcanvas-title" class="slg-visually-hidden">Menu</h2>
+      <a href="index.html" class="slg-navbar__brand">
+        <img src="assets/images/logo/logo.png" alt="" width="36" height="36" class="slg-navbar__logo">
+        <span class="slg-navbar__name slg-text-white">SmartLink Global</span>
+      </a>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fermer"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="slg-offcanvas__nav" role="list">
+        <li><a href="index.html" class="slg-offcanvas__link">Accueil <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a></li>
+        <li><a href="a-propos.html" class="slg-offcanvas__link">À propos <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a></li>
+        <li><a href="solutions.html" class="slg-offcanvas__link">Solutions <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a></li>
+        <li><a href="services.html" class="slg-offcanvas__link">Services <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a></li>
+        <li><a href="realisations.html" class="slg-offcanvas__link is-active" aria-current="page">Réalisations <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a></li>
+        <li><a href="blog.html" class="slg-offcanvas__link">Blog <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a></li>
+        <li><a href="faq.html" class="slg-offcanvas__link">FAQ <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a></li>
+        <li><a href="contact.html" class="slg-offcanvas__link">Contact <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a></li>
+      </ul>
+      <div class="slg-offcanvas__contact">
+        <a href="tel:+22378808787"><i class="fa-solid fa-phone" aria-hidden="true"></i> +223 78 80 87 87</a>
+        <a href="tel:+22378193633"><i class="fa-solid fa-phone" aria-hidden="true"></i> +223 78 19 36 33</a>
+        <a href="mailto:hermann.mounkoro@smartlinkglobal.net"><i class="fa-solid fa-envelope" aria-hidden="true"></i> hermann.mounkoro@smartlinkglobal.net</a>
+        <a href="devis.html" class="slg-btn slg-btn--primary slg-btn--block" style="margin-top:.75rem;">Devis gratuit</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="slg-main" class="slg-main">
+
+    <nav class="slg-breadcrumb" aria-label="Fil d'Ariane">
+      <div class="slg-container">
+        <ol class="slg-breadcrumb__list">
+          <li><a href="index.html">Accueil</a></li>
+          <li aria-current="page">Réalisations</li>
+        </ol>
+      </div>
+    </nav>
+
+    <section class="slg-section slg-section--dark" style="padding-top:5rem;padding-bottom:5rem;position:relative;overflow:hidden;">
+      <div class="slg-deco-diamond slg-deco-diamond--lg" style="top:-20%;right:-10%;" aria-hidden="true"></div>
+      <div class="slg-container" style="position:relative;z-index:1;">
+        <div style="max-width:820px;">
+          <span class="slg-eyebrow" style="color:var(--slg-lime);">Nos réalisations</span>
+          <h1 class="slg-section__title" style="font-size:var(--slg-fs-display);margin-bottom:1.5rem;">
+            Des projets <span class="slg-grad-text">concrets</span>, des clients satisfaits
+          </h1>
+          <p class="slg-section__subtitle" style="font-size:var(--slg-fs-lead);">
+            Découvrez une sélection de projets réalisés par SmartLink Global à Bamako et dans tout le Mali. Filtrez par catégorie pour explorer nos domaines d'expertise.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slg-section slg-section--white">
+      <div class="slg-container">
+
+        <div class="slg-filter-bar" role="tablist" aria-label="Filtres par catégorie" data-aos="fade-up">
+          <button class="slg-filter-btn is-active" data-filter="all" type="button" role="tab" aria-selected="true">Tous</button>
+          <button class="slg-filter-btn" data-filter="videosurveillance" type="button" role="tab" aria-selected="false">Vidéosurveillance</button>
+          <button class="slg-filter-btn" data-filter="reseaux" type="button" role="tab" aria-selected="false">Réseaux</button>
+          <button class="slg-filter-btn" data-filter="gps" type="button" role="tab" aria-selected="false">GPS</button>
+          <button class="slg-filter-btn" data-filter="controle-acces" type="button" role="tab" aria-selected="false">Contrôle d'accès</button>
+          <button class="slg-filter-btn" data-filter="incendie" type="button" role="tab" aria-selected="false">Incendie</button>
+          <button class="slg-filter-btn" data-filter="cloture" type="button" role="tab" aria-selected="false">Clôtures</button>
+        </div>
+
+        <div class="slg-portfolio-grid" id="slg-portfolio-grid">
+
+          <a href="assets/images/portfolio/banque-bamako.webp" class="slg-portfolio-item glightbox" data-gallery="portfolio" data-category="videosurveillance" data-glightbox="title: Vidéosurveillance multi-agences; description: Installation de 32 caméras HD et d'un NVR centralisé pour 3 agences à Bamako." data-aos="fade-up">
+            <img src="assets/images/og/Videosurveillance.jpg" alt="Installation de vidéosurveillance dans une banque à Bamako par SmartLink Global" width="600" height="450" loading="lazy" decoding="async">
+            <div class="slg-portfolio-item__overlay">
+              <div class="slg-portfolio-item__cat">Vidéosurveillance</div>
+              <h3 class="slg-portfolio-item__title">Vidéosurveillance multi-agences</h3>
+              <p class="slg-portfolio-item__loc"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Bamako</p>
+            </div>
+            <div class="slg-portfolio-item__zoom"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></div>
+          </a>
+
+          <a href="assets/images/portfolio/mine-mali.webp" class="slg-portfolio-item glightbox" data-gallery="portfolio" data-category="cloture" data-glightbox="title: Clôture électrique périmétrique; description: Sécurisation de 4 km de périmètre par clôture électrique haute sécurité et caméras thermiques." data-aos="fade-up" data-aos-delay="100">
+            <img src="assets/images/og/Cloture.jpg" alt="Sécurisation d'un site minier au Mali par SmartLink Global" width="600" height="450" loading="lazy" decoding="async">
+            <div class="slg-portfolio-item__overlay">
+              <div class="slg-portfolio-item__cat">Clôture électrique</div>
+              <h3 class="slg-portfolio-item__title">Clôture électrique périmétrique</h3>
+              <p class="slg-portfolio-item__loc"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Bamako</p>
+            </div>
+            <div class="slg-portfolio-item__zoom"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></div>
+          </a>
+
+          <a href="assets/images/portfolio/villa-bamako.webp" class="slg-portfolio-item glightbox" data-gallery="portfolio" data-category="videosurveillance" data-glightbox="title: Domotique et vidéosurveillance; description: Installation complète pour villa : 6 caméras IP, alarme, contrôle d'accès portail, éclairage connecté." data-aos="fade-up" data-aos-delay="200">
+            <img src="assets/images/og/Securite-villa.jpeg" alt="Sécurisation d'une villa à Bamako avec caméras et contrôle d'accès" width="600" height="450" loading="lazy" decoding="async">
+            <div class="slg-portfolio-item__overlay">
+              <div class="slg-portfolio-item__cat">Vidéosurveillance · Villa</div>
+              <h3 class="slg-portfolio-item__title">Solution domotique complète</h3>
+              <p class="slg-portfolio-item__loc"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Sébénikoro, Bamako</p>
+            </div>
+            <div class="slg-portfolio-item__zoom"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></div>
+          </a>
+
+          <a href="assets/images/portfolio/commerce-bamako.webp" class="slg-portfolio-item glightbox" data-gallery="portfolio" data-category="controle-acces" data-glightbox="title: Contrôle d'accès & pointage; description: Terminal biométrique avec pointage du personnel et gestion des visiteurs pour un commerce." data-aos="fade-up" data-aos-delay="300">
+            <img src="assets/images/og/Contrôle-acces.jpg" alt="Installation de contrôle d'accès biométrique dans un commerce à Bamako" width="600" height="450" loading="lazy" decoding="async">
+            <div class="slg-portfolio-item__overlay">
+              <div class="slg-portfolio-item__cat">Contrôle d'accès · Commerce</div>
+              <h3 class="slg-portfolio-item__title">Contrôle d'accès & pointage</h3>
+              <p class="slg-portfolio-item__loc"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Bamako</p>
+            </div>
+            <div class="slg-portfolio-item__zoom"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></div>
+          </a>
+
+          <a href="assets/images/portfolio/flotte-mali.webp" class="slg-portfolio-item glightbox" data-gallery="portfolio" data-category="gps" data-glightbox="title: GPS pour 40 véhicules; description: Déploiement d'une solution de gestion de flotte avec suivi temps réel et rapports pour une entreprise de transport." data-aos="fade-up" data-aos-delay="400">
+            <img src="assets/images/og/gps_suivi_flotte.jpg" alt="Solution GPS de gestion de flotte pour une entreprise malienne" width="600" height="450" loading="lazy" decoding="async">
+            <div class="slg-portfolio-item__overlay">
+              <div class="slg-portfolio-item__cat">GPS · Transport</div>
+              <h3 class="slg-portfolio-item__title">GPS pour 40 véhicules</h3>
+              <p class="slg-portfolio-item__loc"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Bamako</p>
+            </div>
+            <div class="slg-portfolio-item__zoom"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></div>
+          </a>
+
+          <a href="assets/images/portfolio/reseau-bamako.webp" class="slg-portfolio-item glightbox" data-gallery="portfolio" data-category="reseaux" data-glightbox="title: Réseau Wi-Fi & sécurité; description: Refonte complète du réseau informatique d'un hôtel 4 étoiles : câblage, Wi-Fi client, réseau dédié à la sécurité." data-aos="fade-up" data-aos-delay="500">
+            <img src="assets/images/og/Alerte.jpg" alt="Installation réseau informatique dans un hôtel à Bamako" width="600" height="450" loading="lazy" decoding="async">
+            <div class="slg-portfolio-item__overlay">
+              <div class="slg-portfolio-item__cat">Clôture · Villa</div>
+              <h3 class="slg-portfolio-item__title">Clôture éléctrique</h3>
+              <p class="slg-portfolio-item__loc"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Bamako</p>
+            </div>
+            <div class="slg-portfolio-item__zoom"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></div>
+          </a>
+
+          <a href="assets/images/portfolio/incendie-ecole.webp" class="slg-portfolio-item glightbox" data-gallery="portfolio" data-category="incendie" data-glightbox="title: Sécurité incendie école; description: Installation d'un système complet de détection et d'alarme incendie dans une école de 800 élèves." data-aos="fade-up">
+            <img src="assets/images/og/Capteur.jpg" alt="Système de sécurité incendie installé dans une école au Mali" width="600" height="450" loading="lazy" decoding="async">
+            <div class="slg-portfolio-item__overlay">
+              <div class="slg-portfolio-item__cat">Capteur</div>
+              <h3 class="slg-portfolio-item__title">Vapteur · niveau · carburant · connecte</h3>
+              <p class="slg-portfolio-item__loc"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Bamako</p>
+            </div>
+            <div class="slg-portfolio-item__zoom"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></div>
+          </a>
+
+          <a href="assets/images/portfolio/cloture-villa.webp" class="slg-portfolio-item glightbox" data-gallery="portfolio" data-category="cloture" data-glightbox="title: Clôture électrique villa; description: Installation d'une clôture électrique 5 fils avec alarme intégrée pour une résidence privée." data-aos="fade-up" data-aos-delay="100">
+            <img src="assets/images/og/Clôture-villa.jpg" alt="Clôture électrique installée autour d'une villa à Bamako" width="600" height="450" loading="lazy" decoding="async">
+            <div class="slg-portfolio-item__overlay">
+              <div class="slg-portfolio-item__cat">Clôture · Villa</div>
+              <h3 class="slg-portfolio-item__title">Clôture électrique villa</h3>
+              <p class="slg-portfolio-item__loc"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Bamako</p>
+            </div>
+            <div class="slg-portfolio-item__zoom"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></div>
+          </a>
+
+          <a href="assets/images/portfolio/videosurveillance-entrepot.webp" class="slg-portfolio-item glightbox" data-gallery="portfolio" data-category="videosurveillance" data-glightbox="title: Vidéosurveillance entrepôt; description: 24 caméras IP pour sécuriser un entrepôt logistique de 5 000 m²." data-aos="fade-up" data-aos-delay="200">
+            <img src="assets/images/og/Camera-video.jpg" alt="Vidéosurveillance installée dans un entrepôt au Mali" width="600" height="450" loading="lazy" decoding="async">
+            <div class="slg-portfolio-item__overlay">
+              <div class="slg-portfolio-item__cat">CamérA</div>
+              <h3 class="slg-portfolio-item__title">Caméra · Vidéosurveillance</h3>
+              <p class="slg-portfolio-item__loc"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Bamako</p>
+            </div>
+            <div class="slg-portfolio-item__zoom"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></div>
+          </a>
+
+          <a href="assets/images/portfolio/controle-acces-banque.webp" class="slg-portfolio-item glightbox" data-gallery="portfolio" data-category="controle-acces" data-glightbox="title: Contrôle d'accès bancaire; description: Contrôle d'accès multi-zones pour une banque : badges, biométrie, tourniquets." data-aos="fade-up" data-aos-delay="300">
+            <img src="assets/images/og/Matériaux.jpg" alt="Contrôle d'accès installé dans une banque à Bamako" width="600" height="450" loading="lazy" decoding="async">
+            <div class="slg-portfolio-item__overlay">
+              <div class="slg-portfolio-item__cat">Matériaux</div>
+              <h3 class="slg-portfolio-item__title">Matériaux de dernière génération</h3>
+              <p class="slg-portfolio-item__loc"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Bamako</p>
+            </div>
+            <div class="slg-portfolio-item__zoom"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></div>
+          </a>
+
+          <a href="assets/images/portfolio/reseau-bureaux.webp" class="slg-portfolio-item glightbox" data-gallery="portfolio" data-category="reseaux" data-glightbox="title: Réseau bureaux multi-étages; description: Câblage structuré Cat 6A et Wi-Fi professionnel pour un immeuble de bureaux de 4 étages." data-aos="fade-up" data-aos-delay="400">
+            <img src="assets/images/og/Réseau.jpg" alt="Réseau informatique installé dans des bureaux à Bamako" width="600" height="450" loading="lazy" decoding="async">
+            <div class="slg-portfolio-item__overlay">
+              <div class="slg-portfolio-item__cat">Réseaux · Bureaux</div>
+              <h3 class="slg-portfolio-item__title">Réseau bureaux multi-étages</h3>
+              <p class="slg-portfolio-item__loc"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Bamako</p>
+            </div>
+            <div class="slg-portfolio-item__zoom"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></div>
+          </a>
+
+          <a href="assets/images/portfolio/incendie-entrepot.webp" class="slg-portfolio-item glightbox" data-gallery="portfolio" data-category="incendie" data-glightbox="title: Détection incendie entrepôt; description: Système de détection incendie multi-zones pour un entrepôt de produits sensibles." data-aos="fade-up" data-aos-delay="500">
+            <img src="assets/images/og/panneaux.jpg" alt="Détection incendie installée dans un entrepôt au Mali" width="600" height="450" loading="lazy" decoding="async">
+            <div class="slg-portfolio-item__overlay">
+              <div class="slg-portfolio-item__cat">Panneaux · Solaire</div>
+              <h3 class="slg-portfolio-item__title">Installation panneaux solaire</h3>
+              <p class="slg-portfolio-item__loc"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Bamako</p>
+            </div>
+            <div class="slg-portfolio-item__zoom"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></div>
+          </a>
+
+          <a href="assets/images/portfolio/videosurveillance-entrepot.webp" class="slg-portfolio-item glightbox" data-gallery="portfolio" data-category="videosurveillance" data-glightbox="title: Vidéosurveillance entrepôt; description: 24 caméras IP pour sécuriser un entrepôt logistique de 5 000 m²." data-aos="fade-up" data-aos-delay="200">
+            <img src="assets/images/og/Equimements.jpg" alt="Vidéosurveillance installée dans un entrepôt au Mali" width="600" height="450" loading="lazy" decoding="async">
+            <div class="slg-portfolio-item__overlay">
+              <div class="slg-portfolio-item__cat">Equipement</div>
+              <h3 class="slg-portfolio-item__title">Equipement de panneaux solaire</h3>
+              <p class="slg-portfolio-item__loc"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Bamako</p>
+            </div>
+            <div class="slg-portfolio-item__zoom"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></div>
+          </a>
+
+          <a href="assets/images/portfolio/controle-acces-banque.webp" class="slg-portfolio-item glightbox" data-gallery="portfolio" data-category="controle-acces" data-glightbox="title: Contrôle d'accès bancaire; description: Contrôle d'accès multi-zones pour une banque : badges, biométrie, tourniquets." data-aos="fade-up" data-aos-delay="300">
+            <img src="assets/images/og/Testeur.jpg" alt="Contrôle d'accès installé dans une banque à Bamako" width="600" height="450" loading="lazy" decoding="async">
+            <div class="slg-portfolio-item__overlay">
+              <div class="slg-portfolio-item__cat">Testeur</div>
+              <h3 class="slg-portfolio-item__title">Testeur de clôture éléctrique</h3>
+              <p class="slg-portfolio-item__loc"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Bamako</p>
+            </div>
+            <div class="slg-portfolio-item__zoom"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></div>
+          </a>
+
+          <a href="assets/images/portfolio/reseau-bureaux.webp" class="slg-portfolio-item glightbox" data-gallery="portfolio" data-category="reseaux" data-glightbox="title: Réseau bureaux multi-étages; description: Câblage structuré Cat 6A et Wi-Fi professionnel pour un immeuble de bureaux de 4 étages." data-aos="fade-up" data-aos-delay="400">
+            <img src="assets/images/og/Appareils.jpg" alt="Réseau informatique installé dans des bureaux à Bamako" width="600" height="450" loading="lazy" decoding="async">
+            <div class="slg-portfolio-item__overlay">
+              <div class="slg-portfolio-item__cat">Appareils</div>
+              <h3 class="slg-portfolio-item__title">Appareils de dernière génération</h3>
+              <p class="slg-portfolio-item__loc"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Bamako</p>
+            </div>
+            <div class="slg-portfolio-item__zoom"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></div>
+          </a>
+
+          <a href="assets/images/portfolio/incendie-entrepot.webp" class="slg-portfolio-item glightbox" data-gallery="portfolio" data-category="incendie" data-glightbox="title: Détection incendie entrepôt; description: Système de détection incendie multi-zones pour un entrepôt de produits sensibles." data-aos="fade-up" data-aos-delay="500">
+            <img src="assets/images/og/Installation.jpg" alt="Détection incendie installée dans un entrepôt au Mali" width="600" height="450" loading="lazy" decoding="async">
+            <div class="slg-portfolio-item__overlay">
+              <div class="slg-portfolio-item__cat">Installation · Lampadeur</div>
+              <h3 class="slg-portfolio-item__title">Installation des lanpadeur alimenté par un panneau solaire</h3>
+              <p class="slg-portfolio-item__loc"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Bamako</p>
+            </div>
+            <div class="slg-portfolio-item__zoom"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></div>
+          </a>
+
+          <a href="assets/images/portfolio/videosurveillance-entrepot.webp" class="slg-portfolio-item glightbox" data-gallery="portfolio" data-category="videosurveillance" data-glightbox="title: Vidéosurveillance entrepôt; description: 24 caméras IP pour sécuriser un entrepôt logistique de 5 000 m²." data-aos="fade-up" data-aos-delay="200">
+            <img src="assets/images/og/Terrain.jpg" alt="Vidéosurveillance installée dans un entrepôt au Mali" width="600" height="450" loading="lazy" decoding="async">
+            <div class="slg-portfolio-item__overlay">
+              <div class="slg-portfolio-item__cat">Nos équipes</div>
+              <h3 class="slg-portfolio-item__title">Nos équipes sur le terrain en plein action</h3>
+              <p class="slg-portfolio-item__loc"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Bamako</p>
+            </div>
+            <div class="slg-portfolio-item__zoom"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></div>
+          </a>
+
+          <a href="assets/images/portfolio/controle-acces-banque.webp" class="slg-portfolio-item glightbox" data-gallery="portfolio" data-category="controle-acces" data-glightbox="title: Contrôle d'accès bancaire; description: Contrôle d'accès multi-zones pour une banque : badges, biométrie, tourniquets." data-aos="fade-up" data-aos-delay="300">
+            <img src="assets/images/og/Action.jpeg" alt="Contrôle d'accès installé dans une banque à Bamako" width="600" height="450" loading="lazy" decoding="async">
+            <div class="slg-portfolio-item__overlay">
+              <div class="slg-portfolio-item__cat">En action sur terrain</div>
+              <h3 class="slg-portfolio-item__title">Un travail de qualité bien fait</h3>
+              <p class="slg-portfolio-item__loc"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Bamako</p>
+            </div>
+            <div class="slg-portfolio-item__zoom"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></div>
+          </a>
+
+          <a href="assets/images/portfolio/reseau-bureaux.webp" class="slg-portfolio-item glightbox" data-gallery="portfolio" data-category="reseaux" data-glightbox="title: Réseau bureaux multi-étages; description: Câblage structuré Cat 6A et Wi-Fi professionnel pour un immeuble de bureaux de 4 étages." data-aos="fade-up" data-aos-delay="400">
+            <img src="assets/images/og/Traveaux.jpeg" alt="Réseau informatique installé dans des bureaux à Bamako" width="600" height="450" loading="lazy" decoding="async">
+            <div class="slg-portfolio-item__overlay">
+              <div class="slg-portfolio-item__cat">Les travaux</div>
+              <h3 class="slg-portfolio-item__title">Les travaux continuent en équipe</h3>
+              <p class="slg-portfolio-item__loc"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Bamako</p>
+            </div>
+            <div class="slg-portfolio-item__zoom"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></div>
+          </a>
+
+          <a href="assets/images/portfolio/incendie-entrepot.webp" class="slg-portfolio-item glightbox" data-gallery="portfolio" data-category="incendie" data-glightbox="title: Détection incendie entrepôt; description: Système de détection incendie multi-zones pour un entrepôt de produits sensibles." data-aos="fade-up" data-aos-delay="500">
+            <img src="assets/images/og/Team.jpeg" alt="Détection incendie installée dans un entrepôt au Mali" width="600" height="450" loading="lazy" decoding="async">
+            <div class="slg-portfolio-item__overlay">
+              <div class="slg-portfolio-item__cat">Sur terrain</div>
+              <h3 class="slg-portfolio-item__title">Nos agents sur le terrain</h3>
+              <p class="slg-portfolio-item__loc"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Bamako</p>
+            </div>
+            <div class="slg-portfolio-item__zoom"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></div>
+          </a>
+
+          <a href="assets/images/portfolio/videosurveillance-entrepot.webp" class="slg-portfolio-item glightbox" data-gallery="portfolio" data-category="videosurveillance" data-glightbox="title: Vidéosurveillance entrepôt; description: 24 caméras IP pour sécuriser un entrepôt logistique de 5 000 m²." data-aos="fade-up" data-aos-delay="200">
+            <img src="assets/images/og/Transmeteur.jpeg" alt="Vidéosurveillance installée dans un entrepôt au Mali" width="600" height="450" loading="lazy" decoding="async">
+            <div class="slg-portfolio-item__overlay">
+              <div class="slg-portfolio-item__cat">Transmetteur</div>
+              <h3 class="slg-portfolio-item__title">Appareil transmetteur</h3>
+              <p class="slg-portfolio-item__loc"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Bamako</p>
+            </div>
+            <div class="slg-portfolio-item__zoom"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></div>
+          </a>
+
+          <a href="assets/images/portfolio/controle-acces-banque.webp" class="slg-portfolio-item glightbox" data-gallery="portfolio" data-category="controle-acces" data-glightbox="title: Contrôle d'accès bancaire; description: Contrôle d'accès multi-zones pour une banque : badges, biométrie, tourniquets." data-aos="fade-up" data-aos-delay="300">
+            <img src="assets/images/og/Engins.jpeg" alt="Contrôle d'accès installé dans une banque à Bamako" width="600" height="450" loading="lazy" decoding="async">
+            <div class="slg-portfolio-item__overlay">
+              <div class="slg-portfolio-item__cat">Camera</div>
+              <h3 class="slg-portfolio-item__title">Camera pour engin routier à plusieurs roues</h3>
+              <p class="slg-portfolio-item__loc"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Bamako</p>
+            </div>
+            <div class="slg-portfolio-item__zoom"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></div>
+          </a>
+
+          <a href="assets/images/portfolio/reseau-bureaux.webp" class="slg-portfolio-item glightbox" data-gallery="portfolio" data-category="reseaux" data-glightbox="title: Réseau bureaux multi-étages; description: Câblage structuré Cat 6A et Wi-Fi professionnel pour un immeuble de bureaux de 4 étages." data-aos="fade-up" data-aos-delay="400">
+            <img src="assets/images/og/Install-panneau.jpeg" alt="Réseau informatique installé dans des bureaux à Bamako" width="600" height="450" loading="lazy" decoding="async">
+            <div class="slg-portfolio-item__overlay">
+              <div class="slg-portfolio-item__cat">Installation-panneaux</div>
+              <h3 class="slg-portfolio-item__title">Séance d'installation des panneau solaires</h3>
+              <p class="slg-portfolio-item__loc"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Bamako</p>
+            </div>
+            <div class="slg-portfolio-item__zoom"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></div>
+          </a>
+
+          <a href="assets/images/portfolio/incendie-entrepot.webp" class="slg-portfolio-item glightbox" data-gallery="portfolio" data-category="incendie" data-glightbox="title: Détection incendie entrepôt; description: Système de détection incendie multi-zones pour un entrepôt de produits sensibles." data-aos="fade-up" data-aos-delay="500">
+            <img src="assets/images/og/Appareilss.jpeg" alt="Détection incendie installée dans un entrepôt au Mali" width="600" height="450" loading="lazy" decoding="async">
+            <div class="slg-portfolio-item__overlay">
+              <div class="slg-portfolio-item__cat">Caméras</div>
+              <h3 class="slg-portfolio-item__title">Des appareils de dernière génération</h3>
+              <p class="slg-portfolio-item__loc"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Bamako</p>
+            </div>
+            <div class="slg-portfolio-item__zoom"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></div>
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TÉMOIGNAGES -->
+    <section class="slg-section slg-section--light">
+      <div class="slg-container">
+        <div class="slg-section__head" data-aos="fade-up">
+          <span class="slg-eyebrow">Témoignages</span>
+          <h2 class="slg-section__title">Ce que disent nos clients</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4" data-aos="fade-up">
+            <div class="slg-bento__card" style="height:100%;">
+              <div style="color:var(--slg-lime);margin-bottom:1rem;" aria-label="Note 5 sur 5">
+                <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+              </div>
+              <p style="font-style:italic;color:var(--slg-text);margin-bottom:1.5rem;">« Un travail remarquable sur nos 3 agences bancaires. Coordination parfaite, équipe discrète et compétente. Je recommande sans hésitation. »</p>
+              <strong style="display:block;color:var(--slg-dark);">Mamadou DIARRA.</strong>
+              <span style="font-size:.85rem;color:var(--slg-muted);">Client SmartLink Global, Bamako</span>
+            </div>
+          </div>
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="slg-bento__card" style="height:100%;">
+              <div style="color:var(--slg-lime);margin-bottom:1rem;" aria-label="Note 5 sur 5">
+                <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+              </div>
+              <p style="font-style:italic;color:var(--slg-text);margin-bottom:1.5rem;">« Le suivi GPS de notre flotte a changé notre gestion. Fin des vols de carburant, optimisation des tournées, sérénité retrouvée. »</p>
+              <strong style="display:block;color:var(--slg-dark);">Fatoumata KEÏTA.</strong>
+              <span style="font-size:.85rem;color:var(--slg-muted);">Cliente SmartLink Global, Bamako</span>
+            </div>
+          </div>
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="slg-bento__card" style="height:100%;">
+              <div style="color:var(--slg-lime);margin-bottom:1rem;" aria-label="Note 5 sur 5">
+                <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+              </div>
+              <p style="font-style:italic;color:var(--slg-text);margin-bottom:1.5rem;">« Installation impeccable de notre système incendie. L'équipe a formé tout le personnel et assure un suivi régulier. Très professionnel. »</p>
+              <strong style="display:block;color:var(--slg-dark);">Oumar SISSOKO.</strong>
+              <span style="font-size:.85rem;color:var(--slg-muted);">Client SmartLink Global, Bamako</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="slg-section slg-section--white slg-section--sm">
+      <div class="slg-container">
+        <div class="slg-cta" data-aos="fade-up">
+          <h2 class="slg-cta__title">Votre projet sera notre prochaine réalisation</h2>
+          <p class="slg-cta__text">Devis gratuit, réponse sous 24h, techniciens certifiés à Bamako.</p>
+          <div class="slg-cta__actions">
+            <a href="devis.html" class="slg-btn slg-btn--primary slg-btn--lg">Devis gratuit <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a href="tel:+22378808787" class="slg-btn slg-btn--light slg-btn--lg"><i class="fa-solid fa-phone" aria-hidden="true"></i> +223 78 80 87 87</a>
+            <a href="https://wa.me/22378808787" class="slg-btn slg-btn--whatsapp slg-btn--lg" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="slg-footer" class="slg-footer" role="contentinfo">
+    <div class="slg-container">
+      <div class="slg-footer__grid">
+        <div>
+          <a href="index.html" class="slg-footer__brand">
+            <img src="assets/images/logo/logo.png" alt="Logo SmartLink Global" width="44" height="44" class="slg-footer__logo">
+            <span class="slg-footer__name">SmartLink Global</span>
+          </a>
+          <p class="slg-footer__tagline">Votre partenaire en solutions de sécurité au Mali. Vidéosurveillance, contrôle d'accès, clôtures électriques, GPS, réseaux et Smart Home.</p>
+          <p style="font-size:.85rem;color:var(--slg-lime);font-style:italic;margin-top:1rem;">Protection complète, sécurité absolue.</p>
+          <div class="slg-footer__socials">
+            <a href="https://www.facebook.com/profile.php?id=61579881413424" class="slg-footer__social" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="https://www.linkedin.com/company/smartlinkglobal/" class="slg-footer__social" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+            <a href="https://www.tiktok.com/@smartlinkglobal_sarl" class="slg-footer__social" aria-label="TikTok" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a>
+            <a href="#" class="slg-footer__social" aria-label="Instagram (bientôt)"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="slg-footer__title">Solutions</h4>
+          <ul class="slg-footer__list" role="list">
+            <li><a href="solutions/videosurveillance-cctv-bamako.html">Vidéosurveillance</a></li>
+            <li><a href="solutions/controle-acces-biometrie-mali.html">Contrôle d'accès</a></li>
+            <li><a href="solutions/cloture-electrique-bamako.html">Clôtures électriques</a></li>
+            <li><a href="solutions/securite-incendie-mali.html">Sécurité incendie</a></li>
+            <li><a href="solutions/gps-gestion-flotte-mali.html">GPS & flotte</a></li>
+            <li><a href="solutions/reseaux-informatiques-bamako.html">Réseaux</a></li>
+            <li><a href="solutions/smart-home-domotique-mali.html">Smart Home</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="slg-footer__title">Entreprise</h4>
+          <ul class="slg-footer__list" role="list">
+            <li><a href="a-propos.html">À propos</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="realisations.html">Réalisations</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="devis.html">Devis gratuit</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="slg-footer__title">Contact</h4>
+          <ul class="slg-footer__list" role="list" style="gap:1rem;">
+            <li class="slg-footer__contact-item"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Sébénikoro, près de l'école fondamentale<br>Bamako, Mali</span></li>
+            <li class="slg-footer__contact-item"><i class="fa-solid fa-phone" aria-hidden="true"></i><span><a href="tel:+22378808787">+223 78 80 87 87</a><br><a href="tel:+22378193633">+223 78 19 36 33</a></span></li>
+            <li class="slg-footer__contact-item"><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:hermann.mounkoro@smartlinkglobal.net">hermann.mounkoro@smartlinkglobal.net</a></li>
+            <li class="slg-footer__contact-item"><i class="fa-solid fa-clock" aria-hidden="true"></i><span>Lun–Sam : 8h–18h<br>Urgences 24/7</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="slg-footer__bottom">
+        <p style="margin:0;">© <span id="slg-year">2025</span> SmartLink Global. Tous droits réservés.</p>
+        <div class="slg-footer__bottom-links">
+          <a href="mentions-legales.html">Mentions légales</a>
+          <a href="politique-confidentialite.html">Confidentialité</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/22378808787?text=Bonjour%20SmartLink%20Global%2C%20je%20souhaite%20un%20devis."
+     class="slg-wa-float" aria-label="Discuter sur WhatsApp" target="_blank" rel="noopener noreferrer">
+    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+    <span class="slg-wa-float__tooltip">Discutons sur WhatsApp</span>
+  </a>
+
+  <button id="slg-back-top" class="slg-back-top" type="button" aria-label="Retour en haut">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <nav class="slg-mobile-bar" aria-label="Actions rapides">
+    <div class="slg-mobile-bar__grid">
+      <a href="tel:+22378808787" class="slg-mobile-bar__item slg-mobile-bar__item--call"><i class="fa-solid fa-phone" aria-hidden="true"></i><span>Appeler</span></a>
+      <a href="https://wa.me/22378808787" class="slg-mobile-bar__item slg-mobile-bar__item--whatsapp" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+      <a href="devis.html" class="slg-mobile-bar__item slg-mobile-bar__item--quote"><i class="fa-solid fa-file-invoice" aria-hidden="true"></i><span>Devis</span></a>
+    </div>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <!-- GLightbox JS (chargé uniquement sur cette page) -->
+  <script src="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/js/glightbox.min.js" crossorigin="anonymous" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/animations.js" defer></script>
+  <script src="assets/js/form.js" defer></script>
+
+  <!-- Script de filtrage et lightbox spécifique à cette page -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Filtrage
+      const filterBtns = document.querySelectorAll('.slg-filter-btn');
+      const items = document.querySelectorAll('.slg-portfolio-item');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+
+          // Mise à jour des boutons
+          filterBtns.forEach((b) => {
+            b.classList.remove('is-active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('is-active');
+          btn.setAttribute('aria-selected', 'true');
+
+          // Filtrage avec animation
+          items.forEach((item) => {
+            const match = filter === 'all' || item.dataset.category === filter;
+            if (match) {
+              item.classList.remove('is-hidden');
+              item.classList.add('is-filtering');
+              setTimeout(() => item.classList.remove('is-filtering'), 400);
+            } else {
+              item.classList.add('is-hidden');
+            }
+          });
+        });
+      });
+
+      // Lightbox GLightbox
+      if (typeof GLightbox !== 'undefined') {
+        GLightbox({
+          selector: '.glightbox',
+          touchNavigation: true,
+          loop: true,
+          zoomable: false,
+          draggable: true,
+          openEffect: 'fade',
+          closeEffect: 'fade'
+        });
+      }
+    });
+  </script>
+</body>
+</html>
